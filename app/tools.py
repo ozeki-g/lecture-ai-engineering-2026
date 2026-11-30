@@ -85,6 +85,55 @@ def get_lecture_summary(lecture: int) -> str:
     return path.read_text(encoding="utf-8")
 
 
+def make_quiz(lecture: int) -> str:
+    """指定した回の用語から1問出題し、用語・質問・答えを返す。"""
+    glossary = load_glossary()
+    available_lectures = [term["lecture"] for term in glossary]
+    if available_lectures and not min(available_lectures) <= lecture <= max(available_lectures):
+        return (
+            f"講義番号 {lecture} は範囲外です。"
+            f"{min(available_lectures)}〜{max(available_lectures)} の整数を指定してください。"
+        )
+
+    terms = [term for term in glossary if term["lecture"] == lecture]
+    if not terms:
+        return f"第{lecture}回の用語は見つかりませんでした。"
+
+    term = random.choice(terms)
+    return json.dumps(
+        {
+            "term": term["term"],
+            "question": f"「{term['term']}」の意味は？",
+            "answer": term["definition"],
+        },
+        ensure_ascii=False,
+    )
+
+
+def save_learning_log(entry: dict) -> str:
+    """学習ログをJSONファイルとして保存する。"""
+    LEARNING_LOG_DIR.mkdir(parents=True, exist_ok=True)
+    path = LEARNING_LOG_DIR / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    path = path.with_suffix(".json")
+    path.write_text(
+        json.dumps(entry, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return f"学習ログを保存しました: {path}"
+
+
+def save_answer_with_approval(
+    question: str,
+    answer: str,
+    input_fn: Callable[[str], str] = input,
+) -> str:
+    """質問と回答を、ユーザーの承認後に学習ログへ保存する。"""
+    confirmation = input_fn("この質問と回答を学習ログに保存しますか？ [y/N]: ")
+    if confirmation.strip().casefold() not in {"y", "yes", "はい"}:
+        return "学習ログは保存しませんでした。"
+    return save_learning_log({"question": question, "answer": answer})
+
+
 def search_materials(query: str) -> str:
     """第1〜3回の本講義資料を検索し、関連ページの本文・タイトル・ページ番号を返す。
 
