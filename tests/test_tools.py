@@ -49,8 +49,10 @@ def test_make_quiz_returns_term_question_and_answer(monkeypatch):
     assert quiz["answer"]
 
 
-def test_make_quiz_reports_missing_lecture():
-    assert "第0回の用語は見つかりませんでした" in tools.make_quiz(0)
+def test_make_quiz_reports_lecture_outside_range():
+    assert "講義番号 0 は範囲外です" in tools.make_quiz(0)
+    assert "1〜6" in tools.make_quiz(7)
+    assert "第5回の用語は見つかりませんでした" in tools.make_quiz(5)
 
 
 def test_save_learning_log_writes_json(monkeypatch, tmp_path):
