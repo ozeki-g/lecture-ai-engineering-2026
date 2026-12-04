@@ -21,3 +21,6 @@ learning_log/
 mlflow.db
 mlruns/
 mlartifacts/
+
+# ローカル設定
+.vscode/
