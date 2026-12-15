@@ -57,7 +57,7 @@ git clone https://github.com/matsuolab/open-quri.git
 cd open-quri
 pnpm install --frozen-lockfile --filter 'learning-app...'
 uv sync --frozen --package quri-demo-api
-```
+``` 
 
 3. 設定の例を写して、`apps/demo-api/.env` を作ります
 
