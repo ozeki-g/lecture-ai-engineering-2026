@@ -4,8 +4,8 @@
 
 ## 使った環境
 
-- 使った環境：open-quri（手元のパソコン / Codespaces） / Quri（quri.omnicamp.us）
-- 使ったモデル（open-quri のとき。トレースの `[versions]` の `model=`）：
+- 使った環境：open-quri（手元のパソコン）
+- 使ったモデル（open-quri のとき。トレースの `[versions]` の `model=`）：model=gemini-3.5-flash-lite
 
 ## 質問と判定
 
@@ -13,22 +13,25 @@
 
 | # | 質問 | 判定（○・△・×） | 一言メモ |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | 演習用のブランチを作り直したい。コマンドを教えて。 | ○ | 問題なし |
+| 2 | 第7回の宿題は、基礎・実装・発展のどれか1つをやれば完了ですか？ | × | 検索結果が第8回に偏っている |
+| 3 | treeとgraphはどう使い分ける？ | × | 資料にないことを答えている |
 
 - 原因がありそうなところ（一言）：
+2. keyword検索の絞り込み方法。
+3. 回答生成のプロセス
 - 失敗の分類と件数：
+必要なチャンクが返らない：1件、資料にないことを区別せずに答える：1件
 
 ## 変更と前後の比較
 
 <!-- 実装・発展で書きます。基礎でも、演習の STEP 3 を行ったときは書いてかまいません。 -->
 
-- 変えた 1 か所：
-- 比べた質問：
-- 変更前の回答（要点）とトレースの `prompt=`：
-- 変更後の回答（要点）とトレースの `prompt=`：
-- 違い（変わらなかった場合も、そのまま書く）：
+- 変えた 1 か所：システムプロンプトに回答ルールを追加（open-quri\packages\chat-core\src\quri_chat_core\infrastructure\pydantic_ai_engine.pyの_ANSWER_RULESに"Even when the materials support most of the answer, label any step, command, or recommendation that does not appear in the retrieved materials as a general-knowledge supplement."を追加した）。
+- 比べた質問："treeとgraphはどう使い分ける？"
+- 変更前の回答（要点）とトレースの `prompt=`：e8bc154203bc
+- 変更後の回答（要点）とトレースの `prompt=`：1ef8505a5448
+- 違い（変わらなかった場合も、そのまま書く）：変更後では講義資料に基づく回答と、一般知識による補足が明確に区別されるようになった（実際の回答の一部：(※上記のうち、構造の特徴やコスト・時間のトレードオフに関する具体的な言及は第5回講義資料に基づき、情報整理の一般的な補足は一般知識の補足となります)）。
 
 ## 宿題
 
